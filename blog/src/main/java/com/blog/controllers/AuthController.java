@@ -21,9 +21,8 @@ public class AuthController {
      return null;
  }
  @PostMapping("/register")
- public String register(@RequestBody UserRegistirationRequestDTO RegisterData) {
-     //TODO: process register request
-     
+ public String register(@RequestBody UserRegistirationRequestDTO registirationRequestDTO) {
+     registrationService.createUser(registirationRequestDTO);
      return null;
  }
  
