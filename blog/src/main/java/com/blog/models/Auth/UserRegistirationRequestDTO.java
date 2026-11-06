@@ -1,7 +1,9 @@
 package com.blog.models.Auth;
+import java.io.File;
+import java.util.Date;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
-public record RegistirationModel(
+public record UserRegistirationRequestDTO(
    @NotBlank(message = "Username is required")
     @Pattern(
         regexp = "^[a-zA-Z0-9_-]{3,20}$", 
@@ -22,10 +24,23 @@ public record RegistirationModel(
         regexp = "^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[@#$%^&+=!]).{8,}$", 
         message = "Password must be at least 8 characters and include 1 uppercase letter, 1 lowercase letter, 1 number, and 1 special character"
     )
-    String password
-    
-    ,
-    String confirmationPassword
-    ,String firstName,String lastName,String dateOfBirth,String avatar,String about) {
-    
-}
+    String password,
+    String confirmationPassword,
+    @Pattern(
+        regexp = "{,20}", 
+        message = "first name should not be more than 200 letter"
+    )
+    String firstName,
+    @Pattern(
+        regexp = "{,20}", 
+        message = "last name should not be more than 200 letter"
+    )
+    String lastName,
+    Date dateOfBirth,
+    File avatar,
+    @Pattern(
+        regexp = "{,200}", 
+        message = "about should not be more than 200 letter"
+    )
+    String about
+) {}

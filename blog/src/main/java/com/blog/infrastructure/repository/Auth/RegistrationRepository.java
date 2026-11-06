@@ -1,10 +1,10 @@
 package com.blog.infrastructure.repository.Auth;
 
-public class RegistrationRepository {
-    public RegistrationRepository(){
+import org.springframework.data.jpa.repository.JpaRepository;
 
-    }
-    public void addUser(){
+import com.blog.infrastructure.entity.User;
 
-    }
-}
+public interface RegistrationRepository extends JpaRepository<User,Long> {
+    
+    
+} 

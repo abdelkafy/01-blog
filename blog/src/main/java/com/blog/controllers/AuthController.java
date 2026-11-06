@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.blog.core.service.Auth.RegistrationService;
 import com.blog.models.Auth.LoginModel;
-import com.blog.models.Auth.RegistirationModel;
+import com.blog.models.Auth.UserRegistirationRequestDTO;
 
 @RestController 
 public class AuthController {
@@ -21,7 +21,7 @@ public class AuthController {
      return null;
  }
  @PostMapping("/register")
- public String register(@RequestBody RegistirationModel RegisterData) {
+ public String register(@RequestBody UserRegistirationRequestDTO RegisterData) {
      //TODO: process register request
      
      return null;
