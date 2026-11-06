@@ -16,8 +16,9 @@ public class RegistrationService {
         }
     }
     private boolean validateInputs(RegistirationModel user){
-        if (user.password()!=user.password()){
+        if (user.password()!=user.confirmationPassword()){
             return false;
         }
+        return true;
     }
 }

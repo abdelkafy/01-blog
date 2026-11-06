@@ -24,6 +24,8 @@ public record RegistirationModel(
     )
     String password
     
+    ,
+    String confirmationPassword
     ,String firstName,String lastName,String dateOfBirth,String avatar,String about) {
     
 }
