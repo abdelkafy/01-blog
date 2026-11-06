@@ -3,19 +3,28 @@ package com.blog.controllers;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
+
+import com.blog.core.service.Auth.RegistrationService;
+import com.blog.models.Auth.LoginModel;
+import com.blog.models.Auth.RegistirationModel;
+
 @RestController 
 public class AuthController {
-     @PostMapping("/login")
- public String login(@RequestBody String entity) {
+    RegistrationService registrationService;
+    public AuthController(RegistrationService registrationService){
+        this.registrationService=registrationService;
+    }
+    @PostMapping("/login")
+ public String login(@RequestBody LoginModel loginData) {
+     //TODO: process Login request
      
-     
-     return entity;
+     return null;
  }
  @PostMapping("/register")
- public String register(@RequestBody String entity) {
-     //TODO: process POST request
+ public String register(@RequestBody RegistirationModel RegisterData) {
+     //TODO: process register request
      
-     return entity;
+     return null;
  }
  
 }
