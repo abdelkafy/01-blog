@@ -1,9 +1,9 @@
-package com.blog.models.Auth;
+package com.blog.models.dto.in.Auth;
 import java.io.File;
 import java.util.Date;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
-public record UserRegistirationRequestDTO(
+public record RegistirationRequestDTO(
    @NotBlank(message = "Username is required")
     @Pattern(
         regexp = "^[a-zA-Z0-9_-]{3,20}$", 
