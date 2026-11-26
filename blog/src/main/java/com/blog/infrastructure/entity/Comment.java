@@ -12,4 +12,13 @@ public class Comment {
     private Long postId;
     private Long authorId;
     private String content;
+    public void setContent(String content) {
+        this.content = content;
+    }
+    public void setAuthorId(Long authorId) {
+        this.authorId = authorId;
+    }
+    public void setPostId(Long postId) {
+        this.postId = postId;
+    }
 }
