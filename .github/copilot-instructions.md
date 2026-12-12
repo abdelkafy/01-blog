@@ -1,0 +1,1 @@
+See .http-forge/AGENTS.md for the full HTTP Forge AI guide (folder layout, schemas, scripts, assertions, test suites, environments, MCP tools).\nScript API type definitions: .http-forge/assets/http-forge-globals.d.ts (pm, ctx, hf, postman, CryptoJS, moment, _, etc.)\nDocumentation: https://github.com/hsl1230/http-forge/tree/main/docs/user-guide\n
