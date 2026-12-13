@@ -5,18 +5,26 @@ import org.springframework.stereotype.Service;
 import com.blog.infrastructure.entity.User;
 import com.blog.infrastructure.repository.Auth.RegistrationRepository;
 import com.blog.models.dto.in.Auth.RegistirationRequestDTO;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 @Service 
 public class RegistrationService {
-    RegistrationRepository registrationRepository;
-    public RegistrationService(RegistrationRepository registrationRepository){
+    private final RegistrationRepository registrationRepository;
+    private final PasswordEncoder passwordEncoder;
+
+    public RegistrationService(RegistrationRepository registrationRepository, PasswordEncoder passwordEncoder){
         this.registrationRepository=registrationRepository;
+        this.passwordEncoder=passwordEncoder;
     }
     public void createUser(RegistirationRequestDTO registirationRequestDTO){
         if (validateInputs(registirationRequestDTO)) {
+            if (registrationRepository.existsByUsername(registirationRequestDTO.username())
+                    || registrationRepository.existsByEmail(registirationRequestDTO.email())) {
+                throw new IllegalArgumentException("Username or email already exists");
+            }
             User user = new User();
             user.setUsername(registirationRequestDTO.username());
-            user.setPassword(registirationRequestDTO.password());
+            user.setPassword(passwordEncoder.encode(registirationRequestDTO.password()));
             user.setEmail(registirationRequestDTO.email());
             user.setFirstName(registirationRequestDTO.firstName());
             user.setLastName(registirationRequestDTO.lastName());
@@ -29,7 +37,7 @@ public class RegistrationService {
         }
     }
     private boolean validateInputs(RegistirationRequestDTO user){
-        if (user.password()!=user.confirmationPassword()){
+        if (!user.password().equals(user.confirmationPassword())){
             return false;
         }
         return true;

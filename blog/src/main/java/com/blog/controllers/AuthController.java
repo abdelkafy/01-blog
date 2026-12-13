@@ -18,9 +18,8 @@ public class AuthController {
         this.registrationService=registrationService;
     }
     @PostMapping("/login")
- public String login(@RequestBody LoginRequestDTO loginRequestDTO) {
-     loginService.loginUser(loginRequestDTO);
-     return null;
+     public String login(@RequestBody LoginRequestDTO loginRequestDTO) {
+         return loginService.loginUser(loginRequestDTO);
  }
  @PostMapping("/register")
  public String register(@RequestBody RegistirationRequestDTO registirationRequestDTO) {
