@@ -1,7 +1,7 @@
 package com.blog.models.dto.in.Posts;
 
-import java.io.File;
+import org.springframework.web.multipart.MultipartFile;
 
-public record CreatePostRequestDTO(String title,String content,File image) {
+public record CreatePostRequestDTO(String title,String content,MultipartFile image) {
     
 }

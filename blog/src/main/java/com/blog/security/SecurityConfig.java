@@ -16,6 +16,8 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
+import jakarta.servlet.DispatcherType;
+
 @Configuration
 @EnableWebSecurity
 @EnableMethodSecurity
@@ -41,6 +43,9 @@ public class SecurityConfig {
                 )
 
                 .authorizeHttpRequests(auth -> auth
+
+                        // Allow container error dispatches to reach /error
+                        .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
 
                         // Public authentication endpoints
                         .requestMatchers("/login", "/register").permitAll()

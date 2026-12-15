@@ -4,14 +4,23 @@ import org.springframework.stereotype.Component;
 
 import com.blog.infrastructure.entity.Post;
 import com.blog.models.dto.in.Posts.CreatePostRequestDTO;
+import com.blog.models.dto.out.Posts.PostResponseDTO;
 
 @Component 
 public class PostMapper {
-    public Post toEntity(CreatePostRequestDTO createPostRequestDTO){
+    public Post toEntity(CreatePostRequestDTO createPostRequestDTO,String imageName){
         Post post = new Post();
         post.setContent(createPostRequestDTO.content());
         post.setTitle(createPostRequestDTO.title());
-        post.setImagePath(createPostRequestDTO.image().getName());
+        post.setImagePath(imageName);
         return post;
+    }
+    public PostResponseDTO toResponseDTO(Post post){
+        return new PostResponseDTO(
+                post.getId().intValue(),
+                post.getTitle(),
+                post.getContent(),
+                post.getImagePath(),
+                post.getAuthorName() != null ? post.getAuthorName().toString() : null);
     }
 }

@@ -8,7 +8,14 @@ spring:
   jpa:
     hibernate:
       ddl-auto: update
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
 
 jwt:
   secret: ${JWT_SECRET:change-this-dev-only-secret-at-least-32-chars}
   expiration-ms: ${JWT_EXPIRATION_MS:900000}
+
+upload:
+  dir: ${UPLOAD_DIR:uploads}
