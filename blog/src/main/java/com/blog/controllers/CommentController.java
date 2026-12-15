@@ -4,14 +4,15 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.blog.core.service.Post.CommentService;
+import com.blog.models.dto.in.Posts.CreateCommentRequestDTO;
+
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 
 
-@RestController 
+@RestController
 @RequestMapping ("/api/comments/")
 public class CommentController {
     private CommentService commentService;
@@ -19,10 +20,8 @@ public class CommentController {
         this.commentService=commentService;
     }
     @PostMapping("/create")
-    public String CreateComment(@RequestBody String entity) {
-        //TODO: process POST request
-        
-        return entity;
+    public void CreateComment(CreateCommentRequestDTO createCommentRequestDTO) {
+        commentService.CreateComment(createCommentRequestDTO);
     }
     @GetMapping("/")
     public String GetComments(@RequestParam String param) {
