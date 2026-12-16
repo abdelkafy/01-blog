@@ -52,8 +52,6 @@ public class SecurityConfig {
 
                         // Public read-only endpoints
                         .requestMatchers(HttpMethod.GET,
-                                "/api/posts",
-                                "/api/posts/*",
                                 "/api/users/*/profile",
                                 "/api/comments/**"
                         ).permitAll()

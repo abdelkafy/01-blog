@@ -15,6 +15,8 @@ import org.springframework.web.multipart.MultipartFile;
 
 import com.blog.core.mappers.Posts.PostMapper;
 import com.blog.infrastructure.entity.Post;
+import com.blog.infrastructure.entity.User;
+import com.blog.infrastructure.repository.Auth.LoginRepository;
 import com.blog.infrastructure.repository.Posts.PostRepository;
 import com.blog.models.dto.in.Posts.CreatePostRequestDTO;
 import com.blog.models.dto.out.Posts.PostResponseDTO;
@@ -30,12 +32,14 @@ public class PostService {
 
     private PostRepository postRepository;
     private PostMapper postMapper;
+    private LoginRepository loginRepository;
     private String uploadDir;
 
-    public PostService(PostRepository postRepository,PostMapper postMapper,
+    public PostService(PostRepository postRepository,PostMapper postMapper,LoginRepository loginRepository,
             @Value("${upload.dir:uploads}") String uploadDir){
         this.postRepository=postRepository;
         this.postMapper=postMapper;
+        this.loginRepository=loginRepository;
         this.uploadDir=uploadDir;
     }
     public PostResponseDTO[] getPosts(Long lastId){
@@ -48,9 +52,11 @@ public class PostService {
         }
         return postResponseDTOs;
     }
-    public void createPost(CreatePostRequestDTO createPostRequestDTO){
+    public void createPost(CreatePostRequestDTO createPostRequestDTO,String username){
         String imageName = saveImage(createPostRequestDTO.image());
-        Post post = postMapper.toEntity(createPostRequestDTO,imageName);
+        User user = loginRepository.findByUsername(username)
+                .orElseThrow(() -> new IllegalArgumentException("User not found"));
+        Post post = postMapper.toEntity(createPostRequestDTO,imageName,user.getId(),user.getUsername());
         postRepository.save(post);
     }
     private String saveImage(MultipartFile image){

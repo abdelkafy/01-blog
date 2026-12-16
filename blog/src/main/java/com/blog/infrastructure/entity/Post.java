@@ -1,5 +1,7 @@
 package com.blog.infrastructure.entity;
 
+import java.util.UUID;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -15,12 +17,12 @@ public class Post {
     private String title;
     private String content;
     private String imagePath;
-    private Long authorId;
-    private Long authorName;
-    public Long getAuthorId() {
+    private UUID authorId;
+    private String authorName;
+    public UUID getAuthorId() {
         return authorId;
     }
-    public Long getAuthorName() {
+    public String getAuthorName() {
         return authorName;
     }
     public String getContent() {
@@ -35,10 +37,10 @@ public class Post {
     public String getTitle() {
         return title;
     }
-    public void setAuthorId(Long authorId) {
+    public void setAuthorId(UUID authorId) {
         this.authorId = authorId;
     }
-    public void setAuthorName(Long authorName) {
+    public void setAuthorName(String authorName) {
         this.authorName = authorName;
     }
     public void setContent(String content) {

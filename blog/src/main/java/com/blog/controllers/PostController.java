@@ -7,6 +7,7 @@ import com.blog.core.service.Post.PostService;
 import com.blog.models.dto.in.Posts.CreatePostRequestDTO;
 import com.blog.models.dto.out.Posts.PostResponseDTO;
 
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -24,8 +25,8 @@ public class PostController {
         return postService.getPosts(lastId);
     }
     @PostMapping("/create")
-    public void createPost(CreatePostRequestDTO createPostRequestDTO) {
-        postService.createPost(createPostRequestDTO);
+    public void createPost(CreatePostRequestDTO createPostRequestDTO, Authentication authentication) {
+        postService.createPost(createPostRequestDTO, authentication.getName());
     }
     
 }
