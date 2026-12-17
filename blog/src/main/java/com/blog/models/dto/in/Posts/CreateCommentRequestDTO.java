@@ -1,6 +1,7 @@
 package com.blog.models.dto.in.Posts;
 
-import java.io.File;
+import org.springframework.web.multipart.MultipartFile;
 
-public record CreateCommentRequestDTO(Long postId,String content,File image) {
-}
+    public record CreateCommentRequestDTO(Long postId,String content,MultipartFile image) {
+        
+    }
