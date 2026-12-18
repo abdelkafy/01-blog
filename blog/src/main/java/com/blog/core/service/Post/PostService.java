@@ -29,14 +29,18 @@ public class PostService {
         this.likeRepository=likeRepository;
         this.imageService=imageService;
     }
-    public PostResponseDTO[] getPosts(Long lastId){
+    public PostResponseDTO[] getPosts(Long lastId,String username){
+        User user = loginRepository.findByUsername(username)
+                .orElseThrow(() -> new IllegalArgumentException("User not found"));
         List<Post> posts = (lastId == null || lastId <= 0)
                 ? postRepository.findTop10ByOrderByIdDesc()
                 : postRepository.findTop10ByIdLessThanOrderByIdDesc(lastId);
         PostResponseDTO[] postResponseDTOs = new PostResponseDTO[posts.size()];
         for (int i = 0; i < posts.size(); i++) {
+            Long postId = posts.get(i).getId();
             postResponseDTOs[i] = postMapper.toResponseDTO(posts.get(i),
-                    likeRepository.countByPostId(posts.get(i).getId()));
+                    likeRepository.countByPostId(postId),
+                    likeRepository.existsByPostIdAndUserId(postId, user.getId()));
         }
         return postResponseDTOs;
     }

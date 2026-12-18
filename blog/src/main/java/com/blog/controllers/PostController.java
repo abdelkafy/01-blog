@@ -25,8 +25,8 @@ public class PostController {
         this.likeService=likeService;
     }
     @GetMapping
-    public PostResponseDTO[] getPosts(@RequestParam(required = false) Long lastId) {
-        return postService.getPosts(lastId);
+    public PostResponseDTO[] getPosts(@RequestParam(required = false) Long lastId, Authentication authentication) {
+        return postService.getPosts(lastId, authentication.getName());
     }
     @PostMapping("/create")
     public void createPost(CreatePostRequestDTO createPostRequestDTO, Authentication authentication) {
