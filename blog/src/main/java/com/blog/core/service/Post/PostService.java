@@ -8,6 +8,7 @@ import com.blog.core.mappers.Posts.PostMapper;
 import com.blog.infrastructure.entity.Post;
 import com.blog.infrastructure.entity.User;
 import com.blog.infrastructure.repository.Auth.LoginRepository;
+import com.blog.infrastructure.repository.Posts.LikeRepository;
 import com.blog.infrastructure.repository.Posts.PostRepository;
 import com.blog.models.dto.in.Posts.CreatePostRequestDTO;
 import com.blog.models.dto.out.Posts.PostResponseDTO;
@@ -17,13 +18,15 @@ public class PostService {
     private PostRepository postRepository;
     private PostMapper postMapper;
     private LoginRepository loginRepository;
+    private LikeRepository likeRepository;
     private ImageService imageService;
 
     public PostService(PostRepository postRepository,PostMapper postMapper,LoginRepository loginRepository,
-            ImageService imageService){
+            LikeRepository likeRepository,ImageService imageService){
         this.postRepository=postRepository;
         this.postMapper=postMapper;
         this.loginRepository=loginRepository;
+        this.likeRepository=likeRepository;
         this.imageService=imageService;
     }
     public PostResponseDTO[] getPosts(Long lastId){
@@ -32,7 +35,8 @@ public class PostService {
                 : postRepository.findTop10ByIdLessThanOrderByIdDesc(lastId);
         PostResponseDTO[] postResponseDTOs = new PostResponseDTO[posts.size()];
         for (int i = 0; i < posts.size(); i++) {
-            postResponseDTOs[i] = postMapper.toResponseDTO(posts.get(i));
+            postResponseDTOs[i] = postMapper.toResponseDTO(posts.get(i),
+                    likeRepository.countByPostId(posts.get(i).getId()));
         }
         return postResponseDTOs;
     }

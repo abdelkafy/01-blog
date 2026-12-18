@@ -19,12 +19,13 @@ public class PostMapper {
         post.setAuthorName(authorName);
         return post;
     }
-    public PostResponseDTO toResponseDTO(Post post){
+    public PostResponseDTO toResponseDTO(Post post,long likes){
         return new PostResponseDTO(
                 post.getId().intValue(),
                 post.getTitle(),
                 post.getContent(),
                 post.getImagePath(),
-                post.getAuthorName());
+                post.getAuthorName(),
+                likes);
     }
 }
