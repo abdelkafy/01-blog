@@ -30,7 +30,9 @@ public class RegistrationService {
             user.setLastName(registirationRequestDTO.lastName());
             user.setAbout(registirationRequestDTO.about());
             user.setDateOfBirth(registirationRequestDTO.dateOfBirth());
-            user.setAvatarPath(registirationRequestDTO.avatar().getName());
+            if (registirationRequestDTO.avatar() != null) {
+                user.setAvatarPath(registirationRequestDTO.avatar().getName());
+            }
             registrationRepository.save(user);
         }else{
             throw null;
