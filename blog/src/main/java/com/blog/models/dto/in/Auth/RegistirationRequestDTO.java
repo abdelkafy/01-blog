@@ -3,6 +3,7 @@ import java.io.File;
 import java.util.Date;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
 public record RegistirationRequestDTO(
    @NotBlank(message = "Username is required")
     @Pattern(
@@ -26,21 +27,21 @@ public record RegistirationRequestDTO(
     )
     String password,
     String confirmationPassword,
-    @Pattern(
-        regexp = "{,20}", 
-        message = "first name should not be more than 200 letter"
+    @Size(
+        max = 20,
+        message = "first name should not be more than 20 letters"
     )
     String firstName,
-    @Pattern(
-        regexp = "{,20}", 
-        message = "last name should not be more than 200 letter"
+    @Size(
+        max = 20,
+        message = "last name should not be more than 20 letters"
     )
     String lastName,
     Date dateOfBirth,
     File avatar,
-    @Pattern(
-        regexp = "{,200}", 
-        message = "about should not be more than 200 letter"
+    @Size(
+        max = 200,
+        message = "about should not be more than 200 letters"
     )
     String about
 ) {}

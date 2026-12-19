@@ -35,7 +35,7 @@ public class RegistrationService {
             }
             registrationRepository.save(user);
         }else{
-            throw null;
+            throw new IllegalArgumentException("Passwords do not match");
         }
     }
     private boolean validateInputs(RegistirationRequestDTO user){

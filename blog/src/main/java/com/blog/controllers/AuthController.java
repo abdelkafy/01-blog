@@ -9,6 +9,8 @@ import com.blog.core.service.Auth.RegistrationService;
 import com.blog.models.dto.in.Auth.LoginRequestDTO;
 import com.blog.models.dto.in.Auth.RegistirationRequestDTO;
 
+import jakarta.validation.Valid;
+
 @RestController 
 public class AuthController {
    private RegistrationService registrationService;
@@ -22,7 +24,7 @@ public class AuthController {
          return loginService.loginUser(loginRequestDTO);
  }
  @PostMapping("/register")
- public String register(@RequestBody RegistirationRequestDTO registirationRequestDTO) {
+ public String register(@Valid @RequestBody RegistirationRequestDTO registirationRequestDTO) {
      registrationService.createUser(registirationRequestDTO);
      return null;
  }
